@@ -22,8 +22,19 @@ Or clone it, then `git pull && ./apply.sh ...` whenever it changes.
 - **Files with the same name are replaced.** The previous versions are saved in `obsidian-config-backups/<timestamp>/<vault>/`, next to this folder.
 - `vault-files/` (the templates and `00-inbox/`) is only added where missing, so a template you've edited inside a vault is kept. Delete it there to get the repo's version on the next run. Notes are never overwritten.
 - `--owner UID:GID` sets file ownership afterwards, e.g. `--owner 99:100` for a vault served by a container.
-- If plugins show as disabled, turn off **Settings → Community plugins → Restricted mode**.
+- If plugins show as disabled, turn off **Settings → Community plugins → Restricted mode**. For Ignis, see [below](#ignis-obsidian-in-the-browser).
 - Needs `bash`: macOS, Linux, or Git Bash / WSL on Windows.
+
+## Ignis (Obsidian in the browser)
+
+[Ignis](https://github.com/Nystik-gh/ignis) keeps its own list of files and of enabled plugins, so settings applied on disk don't show up until it picks them up. After `apply.sh`, in **each vault**:
+
+1. Command palette → **Refresh vault from disk**, then reload the browser tab.
+2. **Settings → Community plugins** → turn off **Restricted mode**.
+3. Switch on **every plugin** under *Installed plugins*.
+4. Press the **refresh** button next to *Installed plugins* so the list and their settings reload.
+
+Ignis remembers which plugins are on in its own `data/plugin-config.json`, not only in the vault, so step 3 is needed once per vault even though `community-plugins.json` already lists them. On the server, use `--owner` with the container's user, e.g. `apply.sh --all vaults --owner 99:100`.
 
 ## What's in it
 

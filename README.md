@@ -20,7 +20,7 @@ Or clone it, then `git pull && ./apply.sh ...` whenever it changes.
 
 - **Close Obsidian on those vaults first, or reload it straight afterwards** (command palette → *Reload app without saving*). Otherwise Obsidian can write its in-memory settings back over the new files.
 - **Files with the same name are replaced.** The previous versions are saved in `obsidian-config-backups/<timestamp>/<vault>/`, next to this folder.
-- `vault-files/` (QuickAdd's template folder and `00-inbox/`) is only added where missing. Notes are never overwritten.
+- `vault-files/` (the templates and `00-inbox/`) is only added where missing, so a template you've edited inside a vault is kept. Delete it there to get the repo's version on the next run. Notes are never overwritten.
 - `--owner UID:GID` sets file ownership afterwards, e.g. `--owner 99:100` for a vault served by a container.
 - If plugins show as disabled, turn off **Settings → Community plugins → Restricted mode**.
 - Needs `bash`: macOS, Linux, or Git Bash / WSL on Windows.
@@ -33,7 +33,7 @@ Or clone it, then `git pull && ./apply.sh ...` whenever it changes.
 | `.obsidian/hotkeys.json` | every Cmd shortcut moved to **Ctrl**; **Ctrl+N** opens QuickAdd's *Capture* menu |
 | `.obsidian/community-plugins.json`, `plugins/` | QuickAdd, Iconize, Hider, Mononote, Auto Close Oldest Tabs, Linter, with settings |
 | `.obsidian/themes/`, `snippets/`, `icons/` | Minimal, Catppuccin, Atom · `editor-width.css` · Font Awesome icons for Iconize |
-| `vault-files/` | `99_template/tpl-organized-note.md` and `00-inbox/`, which QuickAdd's choices expect |
+| `vault-files/` | the templates in `99_template/` (note, meeting, hourly scratchpad, organized note) and `00-inbox/`, which QuickAdd's choices use |
 
 ⚠️ **`community-plugins.json` is replaced**, so plugins a vault had that aren't listed here end up disabled (not deleted).
 

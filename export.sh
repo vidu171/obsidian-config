@@ -3,6 +3,8 @@
 #
 #   ./export.sh <vault>
 #
+# Also copies the template folders listed in TEMPLATE_DIRS into vault-files/.
+#
 # THIS REPO IS PUBLIC. The export refuses to finish if anything looks like a credential,
 # and drops Iconize folder icons for folders that aren't in vault-files/ (folder names in a
 # personal vault can be private). Review `git diff` before every commit.
@@ -17,6 +19,15 @@ command -v python3 >/dev/null || { echo "FATAL: python3 is needed for the safety
 rsync -a --delete \
   --exclude 'workspace*.json' --exclude '*.bak*' --exclude '.DS_Store' \
   "$VAULT/.obsidian/" "$HERE/.obsidian/"
+
+# Template folders: copied from the vault too. Only these, never inbox or notes folders.
+TEMPLATE_DIRS="99_template"
+for d in $TEMPLATE_DIRS; do
+  if [ -d "$VAULT/$d" ]; then
+    mkdir -p "$HERE/vault-files/$d"
+    rsync -a --delete --include '*.md' --exclude '*' "$VAULT/$d/" "$HERE/vault-files/$d/"
+  fi
+done
 
 python3 -I - "$HERE" <<'PY'
 import json, os, re, sys
@@ -52,7 +63,7 @@ def walk(o, path):
         for i, v in enumerate(o):
             walk(v, f"{path}[{i}]")
 
-for dirpath, _, files in os.walk(conf):
+for dirpath, _, files in [w for top in (conf, os.path.join(root, "vault-files")) for w in os.walk(top)]:
     for f in files:
         full = os.path.join(dirpath, f)
         rel = os.path.relpath(full, root)
